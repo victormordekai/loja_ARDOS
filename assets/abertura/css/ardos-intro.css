@@ -1,0 +1,95 @@
+@charset "UTF-8";
+/* ARDOS SPORTSWEAR — Kinetic Brand Intro & HUD Curtain V003
+ * Fusão: animação cinética da V002 sobre o fundo e a cortina em elipse da abertura do Champions ARDOS.
+ * Cores (tokens de assets/css/styles.css do Champions_ARDOS):
+ *   fundo (capa) ......... --ardos-navy        #0d152b
+ *   camada acessória ..... --logo-magenta-deep #ba0064
+ *   marca e bola ......... --cyan              #65e3df (verde-água / turquesa)
+ *   brilho, grade, varredura --logo-cyan       #07ddf4
+ * Nada aqui altera o layout da página.
+ */
+
+/* Cobertura antes da primeira pintura, enquanto o <body> ainda carrega.
+   Trava de segurança: some sozinha em 4 s mesmo se o JavaScript falhar. */
+html.ardos-intro-pendente::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: #0d152b;
+  animation: ardos-intro-seguranca 0s 4s forwards;
+}
+
+.ardos-intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ardos-intro-z, 2147483000);
+  overflow: hidden;
+  contain: strict;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity .2s ease-out;
+  animation: ardos-intro-seguranca 0s var(--ardos-intro-max, 4000ms) forwards;
+}
+
+/* Camada acessória (rosa), revelada quando a capa sobe */
+.ardos-intro__acessoria {
+  position: absolute;
+  inset: 0;
+  background: var(--ardos-intro-acessoria, #ba0064);
+}
+
+/* Capa: azul profundo com o brilho ciano do Champions; contém grade, varredura e palco */
+.ardos-intro__capa {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(min(52vmin, 520px) min(52vmin, 520px) at 50% 46%, rgba(7, 221, 244, .10), transparent 70%),
+    var(--ardos-intro-fundo, #0d152b);
+}
+
+.ardos-intro__grade {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(101, 227, 223, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(101, 227, 223, .07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ardos-intro__varredura {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ardos-intro-brilho, #07ddf4) 30%, var(--ardos-intro-brilho, #07ddf4) 70%, transparent);
+  box-shadow: 0 0 18px 2px rgba(7, 221, 244, .55);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ardos-intro__palco {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100vw, 100vh);
+  height: min(100vw, 100vh);
+  transform: translate(-50%, -50%);
+  overflow: visible;               /* letras entram a partir da borda da viewport */
+}
+
+.ardos-intro--saindo { opacity: 0; }
+.ardos-intro--reduzida { transition-duration: .3s; }
+
+@keyframes ardos-intro-seguranca {
+  to { visibility: hidden; opacity: 0; pointer-events: none; }
+}
